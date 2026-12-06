@@ -1,13 +1,9 @@
 const fechaObjetivo = new Date("2026-12-06T16:00:00-06:00").getTime();
 
-const intervalo = setInterval(() => {
+function actualizarTimer() {
   const ahora = new Date().getTime();
-  const diferencia = fechaObjetivo - ahora;
-
-  if (diferencia <= 0) {
-    clearInterval(intervalo);
-    return;
-  }
+  // Al llegar la fecha el contador se queda en 0 en lugar de quedar vacío
+  const diferencia = Math.max(fechaObjetivo - ahora, 0);
 
   const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
   const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -19,5 +15,11 @@ const intervalo = setInterval(() => {
   document.getElementById("minutos").textContent = `${minutos}`;
   document.getElementById("segundos").textContent = `${segundos}`;
 
-  
-}, 1000);
+  if (diferencia === 0) {
+    clearInterval(intervalo);
+  }
+}
+
+const intervalo = setInterval(actualizarTimer, 1000);
+// Se ejecuta de inmediato para no mostrar el contador vacío durante el primer segundo
+actualizarTimer();
