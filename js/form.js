@@ -27,21 +27,21 @@ formulario.addEventListener("submit", function(e) {
     mensaje:this.mensaje.value,
   };
 
-  fetch("https://script.google.com/macros/s/AKfycbw4_RQs_sc6LuCIE4Vj9M_xy0DVAd2S3H2MdL3ZNT4K2no-khIInFvXpK-9Lr-6Ycg/exec", {
-    method: "POST",
-    body: JSON.stringify(data)
-  })
-  .then(res => {
-    if (!res.ok) {
-      throw new Error("Respuesta no exitosa del servidor");
-    } else {
-        alert("Respuesta enviada");
-        confirmed();
-    }
-  })
-  .catch(error => {
-    botonEnviar.disabled = false;
-    botonEnviar.innerText = "ENVIAR RESPUESTA";
-    alert("Error al enviar");
-  })
+  // fetch("https://script.google.com/macros/s/AKfycbw4_RQs_sc6LuCIE4Vj9M_xy0DVAd2S3H2MdL3ZNT4K2no-khIInFvXpK-9Lr-6Ycg/exec", {
+  //   method: "POST",
+  //   body: JSON.stringify(data)
+  // })
+  // .then(res => {
+  //   if (!res.ok) {
+  //     throw new Error("Respuesta no exitosa del servidor");
+  //   } else {
+  //       alert("Respuesta enviada");
+  //       confirmed();
+  //   }
+  // })
+  // .catch(error => {
+  //   botonEnviar.disabled = false;
+  //   botonEnviar.innerText = "ENVIAR RESPUESTA";
+  //   alert("Error al enviar");
+  // })
 });
